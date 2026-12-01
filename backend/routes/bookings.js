@@ -10,8 +10,8 @@ router.get('/:id', verifyUser, getBooking)
 
 router.get('/', verifyAdmin, getAllBooking)
 
-router.get('/', verifyUser, updateBooking)
+router.put('/:id', verifyUser, updateBooking)
 
-router.get('/', verifyUser, deleteBooking)
+router.delete('/:id', verifyUser, deleteBooking)
 
 export default router

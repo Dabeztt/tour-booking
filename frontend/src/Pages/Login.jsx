@@ -31,26 +31,21 @@ const Login = () => {
     dispatch({ type: 'LOGIN_START' });
 
     try {
-      if (credentials.email === 'admin@gmail.com' && credentials.password === 'admin123') {
-        dispatch({ type: 'LOGIN_SUCCESS', payload: { role: 'admin' } });
-        navigate('/admin/tour');
-      } else {
-        const res = await fetch(`${BASE_URL}/auth/login`, {
-          method: 'post',
-          headers: {
-            'content-type': 'application/json',
-          },
-          credentials: 'include',
-          body: JSON.stringify(credentials),
-        });
+      const res = await fetch(`${BASE_URL}/auth/login`, {
+        method: 'post',
+        headers: {
+          'content-type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify(credentials),
+      });
 
-        const result = await res.json();
-        if (!res.ok) {
-          alert(result.message);
-        } else {
-          dispatch({ type: 'LOGIN_SUCCESS', payload: result.data });
-          navigate('/');
-        }
+      const result = await res.json();
+      if (!res.ok) {
+        alert(result.message);
+      } else {
+        dispatch({ type: 'LOGIN_SUCCESS', payload: { ...result.data, role: result.role } });
+        navigate(result.role === 'admin' ? '/admin/tour' : '/');
       }
     } catch (err) {
       dispatch({ type: 'LOGIN_FAILURE', payload: err.message });
